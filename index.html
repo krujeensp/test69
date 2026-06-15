@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboNova - นวัตกรรมหุ่นยนต์แห่งอนาคต</title>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #1e293b;
+            --primary-color: #00f2fe;
+            --secondary-color: #4facfe;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --gradient: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container Blueprint */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-medium: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 80% 20%, rgba(0, 242, 254, 0.15) 0%, transparent 50%);
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Section Title Blueprint */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Problem & Solution Section */
+        .problem-solution {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .ps-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ps-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .problem-card::before { background-color: #ef4444; }
+        .solution-card::before { background-color: #10b981; }
+
+        .ps-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-card h3 { color: #ef4444; }
+        .solution-card h3 { color: #10b981; }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 242, 254, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Team Section */
+        .team {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 20px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #334155;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: var(--text-muted);
+            border: 3px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .team-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .team-card p {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* ซ่อนเมนูแบบธรรมดาบนมือถือ */
+            .hero h1 { font-size: 2.5rem; }
+            .ps-grid { grid-template-columns: 1fr; }
+            .container { width: 90%; padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i> RoboNova
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">หน้าแรก</a></li>
+                <li><a href="#problem-solution">ความสำคัญ</a></li>
+                <li><a href="#features">จุดเด่น</a></li>
+                <li><a href="#team">ทีมผู้พัฒนา</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ปฏิวัติทุกการทำงานด้วย <span>RoboNova-X</span></h1>
+                <p>ขับเคลื่อนอนาคตของธุรกิจและอุตสาหกรรมด้วยระบบหุ่นยนต์อัตโนมัติ AI อัจฉริยะ ที่พร้อมเปลี่ยนผ่านงานซ้ำซ้อนให้กลายเป็นความแม่นยำระดับเสี้ยววินาที</p>
+                <a href="#features" class="btn">สำรวจนวัตกรรม</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problem & Solution Section -->
+    <section class="problem-solution" id="problem-solution">
+        <div class="container">
+            <div class="section-title">
+                <h2>ความท้าทายและแนวทางแก้ไข</h2>
+                <p>ทำไมเราถึงต้องพัฒนานวัตกรรมชิ้นนี้ขึ้นมาเพื่อตอบโจทย์โลกยุคปัจจุบัน</p>
+            </div>
+            <div class="ps-grid">
+                <div class="ps-card problem-card">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> ปัญหาที่พบ (The Problem)</h3>
+                    <p>ในปัจจุบันภาคอุตสาหกรรมและบริการประสบปัญหาขาดแคลนแรงงานขั้นสูง อีกทั้งยังมีกระบวนการทำงานที่มีความเสี่ยงอันตราย รวมถึงความล่าช้าและข้อผิดพลาดที่เกิดจากความเหนื่อยล้าของมนุษย์ (Human Error) ซึ่งส่งผลกระทบต่อต้นทุนและประสิทธิภาพการผลิตอย่างมาก</p>
+                </div>
+                <div class="ps-card solution-card">
+                    <h3><i class="fa-solid fa-lightbulb"></i> แนวทางแก้ไข (Our Solution)</h3>
+                    <p>RoboNova-X ถูกออกแบบมาเพื่อทำหน้าที่เป็นหุ่นยนต์ผู้ช่วยอัจฉริยะ สามารถปฏิบัติงานในพื้นที่เสี่ยงภัยและงานที่ต้องการความแม่นยำสูงได้อย่างต่อเนื่อง 24 ชั่วโมง โดยทำงานร่วมกับ AI ในการประมวลผลและตัดสินใจได้เองในระดับวินาที ช่วยลดต้นทุนและเพิ่มความปลอดภัยให้ทีมงานของคุณ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>จุดเด่นของนวัตกรรม</h2>
+                <p>เทคโนโลยีอันล้ำสมัยที่รวมอยู่ภายใน RoboNova-X</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI-Driven Autonomy</h3>
+                    <p>ระบบนำทางและตัดสินใจอัจฉริยะด้วย AI ประมวลผลผ่านขอบข่ายประสาทเทียม สามารถหลบหลีกสิ่งกีดขวางและปรับเปลี่ยนรูปแบบงานได้เองแบบ Real-time</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3>Modular Design</h3>
+                    <p>โครงสร้างของหุ่นยนต์สามารถปรับเปลี่ยนชิ้นส่วนโมดูลและเครื่องมือจับยึด (End-Effectors) ได้หลากหลาย เพื่อให้เหมาะสมกับประเภทงานที่แตกต่างกัน</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Real-time Analytics</h3>
+                    <p>เชื่อมต่อข้อมูลการทำงานเข้าสู่ระบบ Cloud Dashboard ตรวจสอบสถานะการทำงาน ประสิทธิภาพ และแจ้งเตือนการบำรุงรักษาล่วงหน้าได้อย่างแม่นยำ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>ทีมผู้พัฒนา</h2>
+                <p>เบื้องหลังการขับเคลื่อนนวัตกรรมหุ่นยนต์สุดล้ำ</p>
+            </div>
+            <div class="team-grid">
+                <!-- Member 1 -->
+                <div class="team-card">
+                    <div class="avatar"><i class="fa-solid fa-user-gear"></i></div>
+                    <h3>สมชาย สายลุย</h3>
+                    <p>Project Manager & Hardware Lead</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands media-icon fa-github"></i></a>
+                        <a href="#"><i class="fa-brands media-icon fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <!-- Member 2 -->
+                <div class="team-card">
+                    <div class="avatar"><i class="fa-solid fa-user-code"></i></div>
+                    <h3>สมหญิง มิ่งขวัญ</h3>
+                    <p>AI & Software Engineer</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands media-icon fa-github"></i></a>
+                        <a href="#"><i class="fa-brands media-icon fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <!-- Member 3 -->
+                <div class="team-card">
+                    <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <h3>นรากร สอนดี</h3>
+                    <p>Robotics & Control Specialist</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands media-icon fa-github"></i></a>
+                        <a href="#"><i class="fa-brands media-icon fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="padding: 0;">
+            <p>&copy; 2026 RoboNova Project. All Rights Reserved. พัฒนาขึ้นเพื่อการนำเสนอโปรเจกต์นวัตกรรม</p>
+        </div>
+    </footer>
+
+</body>
+</html>
